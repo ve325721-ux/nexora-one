@@ -37,6 +37,15 @@ export async function signInWithEmail({ email, password }: AuthCredentials) {
   return data;
 }
 
+export async function requestPasswordReset(email: string): Promise<void> {
+  const supabase = getSupabaseClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim());
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}
+
 export async function signOut() {
   const supabase = getSupabaseClient();
   const { error } = await supabase.auth.signOut();
